@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced ATM System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="atm-container">
+        <div class="atm-left">
+            <div class="atm-screen">
+                <input type="text" id="display" disabled>
+            </div>
+            <div class="atm-buttons">
+                <button onclick="checkBalance()">Balance</button>
+                <button onclick="withdrawMoney()">Withdraw</button>
+                <button onclick="depositMoney()">Deposit</button>
+                <button onclick="loan()">Loan</button>
+            </div><br>
+            <div class="atm-message">
+                <marque><p id="message" style="text-align: center;"><span style="background-color: yellow;"><b>Welcome to the ATM</b></span></p></marque>
+            </div>
+            <div class="atm-keypad">
+                <button onclick="appendValue('1')">1</button>
+                <button onclick="appendValue('2')">2</button>
+                <button onclick="appendValue('3')">3</button>               
+                <button onclick="appendValue('4')">4</button>
+                <button onclick="appendValue('5')">5</button>
+                <button onclick="appendValue('6')">6</button>
+                <button onclick="appendValue('7')">7</button>
+                <button onclick="appendValue('8')">8</button>
+                <button onclick="appendValue('9')">9</button>
+                <button onclick="appendValue('0')">0</button>
+                <button onclick="appendValue('.')">.</button>
+                <button class="cancel" onclick="clearDisplay()">CANCEL</button>
+                <button class="enter" onclick="enter()">ENTER</button>
+                <button class="clear" onclick="clearDisplay()">CLEAR</button>
+            </div>
+        </div>
+        <div class="atm-center">
+            <div class="atm-info">
+                <label>Interest Rate</label>
+                <input type="text" id="interestRate">
+                <label>Number of Years</label>
+                <input type="number" id="years">
+                <label>Amount of Loan</label>
+                <input type="number" id="loanAmount">
+                <label>Monthly Payment</label>
+                <input type="number" id="monthlyPayment" disabled>
+                <label>Total Payment</label>
+                <input type="number" id="totalPayment" disabled>
+            </div>
+            <div class="atm-actions">
+                <button onclick="calculateLoan()">Loan</button>
+                <button onclick="reset()">Reset</button>
+                <button onclick="printReceipt()">Receipt</button>
+                <button onclick="exit()">Exit</button>
+            </div>
+        </div>
+        <div class="atm-right">
+            <div class="atm-receipt">
+                <textarea id="receipt" rows="10" cols="30" disabled></textarea>
+            </div>
+            <div class="atm-receipt-actions">
+                <button onclick="printReceipt()">Receipt</button>
+                <button onclick="print()">Print</button>
+                <button onclick="exit()">Exit</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
